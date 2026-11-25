@@ -4,9 +4,13 @@ import crest from "../assets/crest.svg";
 import SidePhoto from "../assets/gallery/Ski Trip.jpg";
 import AuthButtons from "./AuthButtons";
 import { readCurrentMotto } from "@/lib/mottos";
+import { renderMotto } from "@/lib/mottoFormat";
 
 // Read on every request from the motto volume, so the Telegram bot can change it instantly.
+// renderMotto escapes everything, so text typed into a motto is shown exactly as typed, and it
+// turns Telegram formatting (bold, italics, links, line breaks and so on) into safe markup.
 const motto = await readCurrentMotto();
+const mottoHtml = renderMotto(motto.text, motto.entities, "page");
 ---
 
 <section class="lg:grid gap-16 lg:grid-cols-2 lg:gap-0 lg:h-screen">
@@ -31,13 +35,12 @@ const motto = await readCurrentMotto();
       <p class="lg:text-lg z-10 mb-8">
         Our current motto is:
         <span
-          class="bg-cream-100 text-cream-100 data-[revealed]:text-darb-900 rotate-[1.5deg] inline-block ml-1 leading-tight cursor-pointer select-none data-[revealed]:cursor-auto data-[revealed]:select-text transition-colors"
+          class="bg-cream-100 text-cream-100 data-[revealed]:text-darb-900 rotate-[1.5deg] inline-block ml-1 leading-tight whitespace-pre-line break-words cursor-pointer select-none data-[revealed]:cursor-auto data-[revealed]:select-text transition-colors"
           data-spoiler
           role="button"
           tabindex="0"
-        >
-          {motto}
-        </span>
+          set:html={mottoHtml}
+        />
       </p>
       <div class="grid lg:grid-cols-3 gap-4 text-lg">
         <a href="#social-calendar">
@@ -74,8 +77,57 @@ const motto = await readCurrentMotto();
   </div>
 </section>
 
+<style is:global>
+  /* Telegram formatting inside the motto (see src/lib/mottoFormat.ts). Blocks are spans because
+     the motto sits inside a <p>. */
+  [data-spoiler] a {
+    color: inherit;
+    text-decoration: underline;
+  }
+  /* A link in a hidden motto can't be clicked. */
+  [data-spoiler]:not([data-revealed]) a {
+    pointer-events: none;
+  }
+  [data-spoiler] code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: rgb(0 0 0 / 0.12);
+    border-radius: 0.25rem;
+    padding: 0 0.25em;
+  }
+  [data-spoiler] .tg-pre {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    white-space: pre-wrap;
+    background: rgb(0 0 0 / 0.12);
+    border-radius: 0.375rem;
+    padding: 0.25em 0.5em;
+    margin: 0.25em 0;
+  }
+  [data-spoiler] .tg-quote {
+    display: block;
+    border-left: 0.2em solid currentColor;
+    padding-left: 0.6em;
+    margin: 0.25em 0;
+    opacity: 0.9;
+  }
+  /* A spoiler inside the motto stays hidden until clicked, once the motto itself is revealed. */
+  [data-spoiler] .tg-spoiler:not([data-revealed]) {
+    background: currentColor;
+    color: transparent;
+    border-radius: 0.2em;
+    cursor: pointer;
+    user-select: none;
+  }
+  [data-spoiler] .tg-spoiler:not([data-revealed]) * {
+    color: transparent;
+  }
+</style>
+
 <script>
-  // The motto is a spoiler: clicking it (or pressing Enter/Space) reveals it for good.
+  // The motto is a spoiler: clicking it (or pressing Enter/Space) reveals it for good. Spoilers
+  // inside it, from Telegram's spoiler formatting, are revealed one at a time by clicking them.
   const spoiler = document.querySelector<HTMLElement>("[data-spoiler]");
   if (spoiler) {
     const reveal = () => {
@@ -84,9 +136,16 @@ const motto = await readCurrentMotto();
       spoiler.removeAttribute("tabindex");
       spoiler.removeAttribute("title");
     };
-    spoiler.addEventListener("click", reveal);
+    spoiler.addEventListener("click", (event) => {
+      if (!spoiler.hasAttribute("data-revealed")) {
+        reveal();
+        return;
+      }
+      const inner = (event.target as HTMLElement | null)?.closest<HTMLElement>(".tg-spoiler");
+      if (inner) inner.setAttribute("data-revealed", "");
+    });
     spoiler.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
+      if (!spoiler.hasAttribute("data-revealed") && (event.key === "Enter" || event.key === " ")) {
         event.preventDefault();
         reveal();
       }
