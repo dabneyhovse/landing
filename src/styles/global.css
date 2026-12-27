@@ -92,38 +92,37 @@
 
 /* Miles is apparently #6f080d, #eac8a2, #34776e */
 .miles {
-  --color-darb-400: oklch(0.56 0.072 183.6);
-  --color-darb-500: oklch(0.523 0.0696 183.6); /* #34776e */
-  --color-darb-600: oklch(0.46 0.064 183.6);
-  --color-darb-700: oklch(0.40 0.058 183.6);
-  --color-darb-750: oklch(0.37 0.054 183.6);
-  --color-darb-800: oklch(0.335 0.05 183.6);
-  --color-darb-900: oklch(0.30 0.045 183.6);
-  --color-cream-text: oklch(0.852 0.0634 69.9); /* #eac8a2 */
-  --color-cream-100: oklch(0.90 0.06 69.9);
+  --color-darb-400: oklch(0.70 0.08 183.6);
+  --color-darb-500: oklch(0.523 0.0696 183.6);
+  --color-darb-600: oklch(0.523 0.0696 183.6);
+  --color-darb-700: oklch(0.523 0.0696 183.6);      /* #34776e */
+  --color-darb-750: oklch(0.346 0.1337 26.4);
+  --color-darb-800: oklch(0.346 0.1337 26.4);       /* #6f080d */
+  --color-darb-900: oklch(0.29 0.11 26.4);
+  --color-cream-text: oklch(0.852 0.0634 69.9);     /* #eac8a2 */
+  --color-cream-100: oklch(0.852 0.0634 69.9);
 
-  --background: oklch(0.40 0.058 183.6);             
-  --secondary-background: oklch(0.335 0.05 183.6);
-  --foreground: oklch(0.852 0.0634 69.9);            /* #eac8a2 */
+  --background: oklch(0.523 0.0696 183.6);
+  --secondary-background: oklch(0.346 0.1337 26.4);
+  --foreground: oklch(0.852 0.0634 69.9);
   --main-foreground: oklch(0.852 0.0634 69.9);
-  --main: oklch(0.523 0.0696 183.6);                 /* #34776e */
+  --main: oklch(0.523 0.0696 183.6);
   --border: oklch(0.852 0.0634 69.9 / 0.85);
   --ring: oklch(0.852 0.0634 69.9);
   --overlay: oklch(0 0 0 / 0.6);
   --shadow: none;
 
-  --primary: oklch(0.852 0.0634 69.9);               /* #eac8a2 */
-  --primary-foreground: oklch(0.346 0.1339 27.1);    /* #6f080b */
-  --accent: oklch(0.42 0.14 27.1);                   
-  --accent-foreground: oklch(0.95 0.03 69.9);
-
-  --secondary: oklch(0.346 0.1339 27.1);             /* #6f080b */
-  --secondary-foreground: oklch(0.95 0.03 69.9);
-  --muted: oklch(0.36 0.052 183.6);
+  --primary: oklch(0.346 0.1337 26.4);
+  --primary-foreground: oklch(0.852 0.0634 69.9);
+  --secondary: oklch(0.346 0.1337 26.4);
+  --secondary-foreground: oklch(0.852 0.0634 69.9);
+  --muted: oklch(0.29 0.11 26.4);
   --muted-foreground: oklch(0.852 0.0634 69.9 / 0.6);
+  --accent: oklch(0.29 0.11 26.4);
+  --accent-foreground: oklch(0.852 0.0634 69.9);
   --destructive: oklch(0.70 0.19 27);
-  --input: oklch(0.523 0.0696 183.6 / 0.4);
-  --popover: oklch(0.335 0.05 183.6);
+  --input: oklch(0.852 0.0634 69.9 / 0.15);
+  --popover: oklch(0.346 0.1337 26.4);
   --popover-foreground: oklch(0.852 0.0634 69.9);
 }
 
